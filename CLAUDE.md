@@ -23,3 +23,6 @@ Según las entradas por el portal de los últimos 30 días al 21/10/2026: 4 pers
 - Lo decide la base: `potenciales_puede_subir` (aviso al abrir) y `potenciales_cargar` vuelve a revisar al guardar, con la tabla `permisos`. Sin permiso la página se ve, pero no guarda.
 - El permiso se enciende y apaga por persona en el panel «Quién registra» (`lives-portal/admin.html`), opción **«Potenciales · cargar»** (`registra_herramientas.clave = 'pot'`; guarda en `permisos` el link de `carga.html`). El mismo interruptor manda sobre el botón «Subir archivos» del tablero y sobre el guardado.
 - A Sistemas: `potenciales_puede_subir` es la pieza que reemplazan con su seguridad.
+
+## Botones por persona (desde el 02/12/2026)
+Bloque `lives-botones` (id `lsBotJs`) en `index.html`; cada pantalla declara sus botones en `window.LS_BOT`. Códigos `POT-` en `registra_herramientas` (modo `boton`); quién los tiene, en `bot_permisos`; puerta `bot_api`. Se manejan en el Administrador de usuarios. Mientras `libre_hoy` sea verdadero solo anotan el uso, no bloquean. Es candado de pantalla: lo que guarda conserva además su permiso. Si se cambia el texto, id u `onclick` de un botón, revisar su selector.
